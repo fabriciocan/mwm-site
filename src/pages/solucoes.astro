@@ -1,0 +1,194 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const solutions = [
+  {
+    num: '01',
+    title: 'Gestão de Investimentos',
+    lead: 'Estruturação de portfólios personalizados com foco em performance, diversificação e controle de riscos.',
+    body: 'Análise contínua de cenário, oportunidades e alocação estratégica alinhada ao perfil de cada cliente.',
+    icon: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="32" cy="32" r="22"/><path d="M32 10 V32 L50 22"/><path d="M32 32 L32 10 A22 22 0 0 1 50 22 Z" fill="currentColor" opacity=".85" stroke="none"/></svg>`
+  },
+  {
+    num: '02',
+    title: 'Planejamento Patrimonial',
+    lead: 'Organização estratégica do patrimônio com foco em eficiência, proteção e perpetuidade.',
+    body: 'Estruturas patrimoniais voltadas à preservação de capital e otimização de longo prazo.',
+    icon: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M32 6 L52 14 V32 C52 44 42 54 32 58 C22 54 12 44 12 32 V14 Z"/><path d="M22 32 L30 40 L44 24" stroke-width="1.4"/></svg>`
+  },
+  {
+    num: '03',
+    title: 'Sucessão Patrimonial',
+    lead: 'Estratégias voltadas à continuidade patrimonial e proteção do legado familiar.',
+    body: 'Estruturação sucessória com foco em segurança jurídica, eficiência e organização patrimonial.',
+    icon: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="22" cy="20" r="6"/><circle cx="42" cy="20" r="6"/><circle cx="32" cy="14" r="5"/><path d="M10 48 C12 38, 32 38, 32 48"/><path d="M32 48 C32 38, 52 38, 54 48"/></svg>`
+  },
+  {
+    num: '04',
+    title: 'Investimentos Internacionais',
+    lead: 'Acesso a estruturas globais com diversificação geográfica e proteção cambial.',
+    body: 'Estratégias internacionais alinhadas à preservação patrimonial e ampliação de oportunidades.',
+    icon: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="32" cy="32" r="22"/><ellipse cx="32" cy="32" rx="10" ry="22"/><path d="M10 32 H54"/><path d="M14 20 H50"/><path d="M14 44 H50"/></svg>`
+  },
+  {
+    num: '05',
+    title: 'Wealth Management',
+    lead: 'Modelo consultivo completo para clientes que buscam acompanhamento estratégico contínuo.',
+    body: 'Uma estrutura voltada à construção patrimonial sustentável e de longo prazo com visão integrada.',
+    icon: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M32 10 L38 22 L52 24 L42 34 L44 48 L32 41 L20 48 L22 34 L12 24 L26 22 Z"/></svg>`
+  },
+  {
+    num: '06',
+    title: 'Estruturação Empresarial',
+    lead: 'Soluções voltadas a empresários e famílias empresárias com integração entre patrimônio pessoal e corporativo.',
+    body: 'Planejamento estratégico, proteção patrimonial e organização societária.',
+    icon: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="10" y="28" width="20" height="26" rx="1"/><rect x="34" y="18" width="20" height="36" rx="1"/><path d="M10 20 L20 12 L30 18"/></svg>`
+  },
+  {
+    num: '07',
+    title: 'Crédito Estratégico',
+    lead: 'Estruturas de crédito personalizadas para diferentes contextos patrimoniais e empresariais.',
+    body: 'Soluções desenhadas com eficiência financeira e visão estratégica.',
+    icon: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="10" y="20" width="44" height="28" rx="2"/><path d="M10 30 H54"/><path d="M22 20 V16 M42 20 V16"/><path d="M18 38 H28 M36 38 H46"/></svg>`
+  },
+  {
+    num: '08',
+    title: 'Proteção Patrimonial',
+    lead: 'Estratégias voltadas à organização, proteção e preservação patrimonial.',
+    body: 'Estruturas construídas para garantir segurança, estabilidade e continuidade.',
+    icon: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="12" y="28" width="40" height="24" rx="2"/><path d="M20 28 V22 A12 12 0 0 1 44 22 V28"/><circle cx="32" cy="40" r="4"/><path d="M32 44 L32 48"/></svg>`
+  },
+];
+---
+
+<Layout title="Soluções — MWM Milano Wealth Management" description="Soluções estruturadas para patrimônios complexos. Gestão de investimentos, planejamento patrimonial, sucessão e muito mais.">
+
+  <section class="page-hero">
+    <img class="page-hero-img" src="/solucoes.png" alt="" aria-hidden="true" />
+    <div class="page-hero-overlay"></div>
+    <div class="wrap">
+      <span class="eyebrow">Soluções <span class="bar"></span></span>
+      <h1 class="serif">Soluções estruturadas para <em>patrimônios complexos.</em></h1>
+      <p class="lead">Cada patrimônio possui características, desafios e objetivos específicos. Por isso, nossa atuação é construída de forma personalizada, integrando soluções patrimoniais, financeiras e estratégicas em uma visão completa.</p>
+    </div>
+  </section>
+
+  <section class="sol-list">
+    <div class="wrap">
+      {solutions.map((sol) => (
+        <div class="sol-item">
+          <div class="sol-icon" set:html={sol.icon} />
+          <div class="sol-body">
+            <span class="sol-num serif">{sol.num}</span>
+            <h2 class="serif">{sol.title}</h2>
+            <p class="lead-text">{sol.lead}</p>
+            <p class="body-text">{sol.body}</p>
+          </div>
+          <div class="sol-cta">
+            <a href="/contato" class="btn-outline">Saiba mais <span class="arrow"></span></a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="wrap">
+      <h2 class="serif">Cada solução é construída para o seu patrimônio.</h2>
+      <p>Entre em contato e conheça como podemos estruturar uma estratégia alinhada aos seus objetivos.</p>
+      <a class="btn-fill" href="/contato">Fale com um especialista <span class="arrow"></span></a>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+  }
+  .page-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+  .page-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(10,8,6,.88) 0%, rgba(10,8,6,.55) 50%, rgba(10,8,6,.2) 100%),
+      linear-gradient(180deg, rgba(10,8,6,.3) 0%, rgba(10,8,6,.5) 100%);
+  }
+  .page-hero .wrap { position: relative; z-index: 2; }
+
+  .sol-list {
+    padding: 80px 0 100px;
+    background: var(--bg);
+  }
+  .sol-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 200px;
+    gap: 50px;
+    align-items: center;
+    padding: 54px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background .2s;
+  }
+  .sol-item:first-child { border-top: 1px solid var(--line); }
+  .sol-item:hover { background: rgba(201,163,106,.03); }
+  .sol-icon {
+    width: 60px;
+    height: 60px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .sol-icon :global(svg) { width: 100%; height: 100%; }
+  .sol-num {
+    font-size: 11px;
+    color: rgba(201,163,106,.4);
+    letter-spacing: .12em;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .sol-body h2 {
+    font-size: 28px;
+    color: #f1e7d4;
+    font-weight: 400;
+    margin-bottom: 14px;
+  }
+  .lead-text {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #bdb4a3;
+    margin-bottom: 8px;
+    max-width: 580px;
+  }
+  .body-text {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 580px;
+  }
+  .sol-cta { text-align: right; }
+
+  @media (max-width: 980px) {
+    .sol-item {
+      grid-template-columns: 60px 1fr;
+      gap: 28px;
+    }
+    .sol-cta {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+  @media (max-width: 640px) {
+    .sol-item {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .sol-cta { grid-column: 1; }
+  }
+</style>

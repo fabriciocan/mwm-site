@@ -1,0 +1,98 @@
+---
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'MWM — Milano Wealth Management',
+  description = 'Gestão estratégica de patrimônio e investimentos com foco em crescimento, proteção e perpetuidade.'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/LogoMWM.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <Nav />
+    <slot />
+    <Footer />
+    <script>
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const asHtml = (el: Element) => el as HTMLElement;
+
+  // Stagger: each matching element gets delay based on its sibling index
+  ['.feature', '.sol', '.card', '.step', '.area', '.sol-item', '.step-item'].forEach(sel => {
+    document.querySelectorAll(sel).forEach(el => {
+      const parent = el.parentElement;
+      if (!parent) return;
+      const siblings = Array.from(parent.children).filter(c => c.matches(sel));
+      const i = siblings.indexOf(el);
+      el.classList.add('sr');
+      asHtml(el).style.transitionDelay = Math.min(i, 6) * 75 + 'ms';
+    });
+  });
+
+  // About left inner — stagger each direct child
+  document.querySelectorAll('.about .inner').forEach(inner => {
+    Array.from(inner.children).forEach((child, i) => {
+      if (!child.classList.contains('sr')) {
+        child.classList.add('sr');
+        asHtml(child).style.transitionDelay = i * 100 + 'ms';
+      }
+    });
+  });
+
+  // Singletons: skip elements already tagged or inside heroes/nav/stagger containers
+  const inSkip = (el: Element) =>
+    el.closest('.feature,.sol,.card,.step,.area,.sol-item,.step-item,.hero,.page-hero,nav,footer,.about .inner,.sec-head');
+
+  [
+    '.eyebrow',
+    'section h2',
+    '.sec-head',
+    '.approach-head',
+    'section .lead',
+    'section .sub-lead',
+    '.intro-text p',
+    '.intro-quote',
+    'section blockquote',
+    '.contact-info',
+    '.contact-form-wrap',
+    '.disclaimer-content',
+  ].forEach(sel => {
+    document.querySelectorAll(sel).forEach(el => {
+      if (!inSkip(el) && !el.classList.contains('sr')) el.classList.add('sr');
+    });
+  });
+
+  // Observe all .sr elements
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.sr').forEach(el => obs.observe(el));
+})();
+    </script>
+  </body>
+</html>

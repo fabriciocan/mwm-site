@@ -1,0 +1,211 @@
+---
+---
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+
+      <div class="foot-brand">
+        <a href="/" class="logo">
+          <img src="/LogoMWM.png" alt="MWM — Milano Wealth Management" />
+        </a>
+        <p class="tagline serif">Inteligência patrimonial<br>para decisões sólidas.</p>
+        <div class="socials">
+          <a href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4.98 3.5a2.5 2.5 0 11-.02 5A2.5 2.5 0 014.98 3.5zM3 9h4v12H3V9zm7.5 0H14v1.7h.05c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23 7.5s-.2-1.6-.9-2.3c-.8-.9-1.7-.9-2.1-1C16.9 4 12 4 12 4s-4.9 0-8 .2c-.4.1-1.3.1-2.1 1C1.2 5.9 1 7.5 1 7.5S.8 9.4.8 11.2v1.5C.8 14.6 1 16.4 1 16.4s.2 1.6.9 2.3c.8.9 1.9.9 2.4 1 1.7.2 7.7.2 7.7.2s4.9 0 8-.2c.4-.1 1.3-.1 2.1-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.7v-1.5C23.2 9.4 23 7.5 23 7.5zM9.7 14.6V8.4l6.3 3.1-6.3 3.1z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="foot-col">
+        <h5>Navegação</h5>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/sobre">Sobre Nós</a></li>
+          <li><a href="/solucoes">Soluções</a></li>
+          <li><a href="/abordagem">Abordagem</a></li>
+          <li><a href="/conteudos">Conteúdos</a></li>
+          <li><a href="/contato">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h5>Contato</h5>
+        <div class="contact-list">
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.8 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012.7 0h3a2 2 0 012 1.72c.12.96.36 1.9.72 2.81a2 2 0 01-.45 2.11L6.91 7.9a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.9.35 1.85.6 2.81.72A2 2 0 0122 16.92z"/>
+            </svg>
+            <span>(41) 99999-9999</span>
+          </div>
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="5" width="18" height="14" rx="1"/>
+              <path d="M3 6l9 7 9-7"/>
+            </svg>
+            <span>contato@mwm.com.br</span>
+          </div>
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 22s-8-7-8-13a8 8 0 1116 0c0 6-8 13-8 13z"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+            <span>Curitiba • PR</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-col disclaimer">
+        <h5>Disclaimer</h5>
+        <p>Este site tem caráter exclusivamente informativo e não constitui oferta de valores mobiliários ou serviços financeiros.</p>
+        <p><a href="/disclaimer" class="disc-link">Ver disclaimer completo</a></p>
+        <p class="copyright">© 2025 MWM Milano Wealth Management.<br>Todos os direitos reservados.</p>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: #080604;
+    border-top: 1px solid var(--line);
+    padding: 80px 0 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  footer::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 140px;
+    height: 100%;
+    background:
+      repeating-linear-gradient(180deg, rgba(40,30,18,.4) 0 2px, transparent 2px 4px),
+      linear-gradient(180deg, #0d0a07, #080604);
+    opacity: .4;
+    pointer-events: none;
+  }
+
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .8fr 1fr 1.1fr;
+    gap: 50px;
+  }
+
+  .foot-brand .logo img {
+    height: 40px;
+    width: auto;
+    margin-bottom: 22px;
+  }
+
+  .tagline {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #bdb4a3;
+    max-width: 200px;
+    margin-bottom: 28px;
+  }
+
+  .socials {
+    display: flex;
+    gap: 10px;
+  }
+  .socials a {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    transition: .2s;
+  }
+  .socials a:hover { background: var(--gold); color: #0a0807; }
+  .socials svg { width: 14px; height: 14px; }
+
+  .foot-col h5 {
+    font-size: 10px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 22px;
+  }
+  .foot-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .foot-col a {
+    font-size: 13px;
+    color: #a89f8d;
+    transition: color .2s;
+  }
+  .foot-col a:hover { color: var(--gold); }
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    color: #a89f8d;
+  }
+  .contact-row svg {
+    width: 15px;
+    height: 15px;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .disclaimer p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #7a7260;
+    margin-bottom: 14px;
+  }
+  .disc-link {
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold) !important;
+  }
+  .copyright {
+    font-size: 11px;
+    color: #5a5448;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 980px) {
+    .foot-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 44px 32px;
+    }
+  }
+  @media (max-width: 640px) {
+    .foot-grid { grid-template-columns: 1fr; }
+  }
+</style>
